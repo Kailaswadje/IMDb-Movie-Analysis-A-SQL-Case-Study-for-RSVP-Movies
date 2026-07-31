@@ -1,70 +1,86 @@
-# IMDb Movie Analysis — SQL Case Study (RSVP Movies)
+# 🎬 IMDb Movie Analysis — A SQL Case Study for RSVP Movies
 
-A pure-SQL analytics project exploring a relational IMDb database of **7,997 movies released between 2017 and 2019**, built to help RSVP Movies plan its first global film release with data-backed decisions on genre, cast, crew, and production partners.
+A pure-SQL analytics case study helping **RSVP Movies** plan their next film release using insights mined from the IMDb database — genres, ratings, actors, directors, and global release strategy.
 
-## Business Objective
-
-RSVP Movies, an Indian film production company, is planning to go global. Using three years of IMDb data, this project answers the questions that matter before greenlighting a film: Which genres dominate? What do audiences rate highly? Which directors, actors, and production houses consistently deliver? The entire analysis is performed in **MySQL** using joins, aggregations, subqueries, CTEs, and window functions.
-
-## Database Schema (6 tables)
-
-| Table | Rows | Description |
-|---|---|---|
-| `movie` | 7,997 | Title, year, date published, duration, country, gross income, languages, production company |
-| `genre` | 14,662 | Movie–genre mapping (13 distinct genres; movies can have multiple) |
-| `ratings` | 7,997 | Average rating, total votes, median rating per movie |
-| `names` | 25,735 | People — name, height, date of birth, known-for movies |
-| `director_mapping` | 3,867 | Movie–director relationships |
-| `role_mapping` | 15,615 | Movie–actor/actress relationships (7,446 actors, 5,166 actresses) |
-
-An ER diagram of the schema is included in `IMDb_movies_Data_and_ERD_final.xlsx`.
-
-## Key Insights from the Analysis
-
-**Movies & trends**
-- 7,997 movies across 3 years: 3,052 (2017), 2,944 (2018), 2,001 (2019)
-- Top producing countries: USA (2,260) and India (1,068 including co-productions)
-- 3,724 movies (46.6%) have no worldwide gross income recorded
-
-**Genres**
-- Drama dominates with 4,285 movies, followed by Comedy (2,412), Thriller (1,484), Action (1,289), and Horror (1,208)
-- 3,289 movies (41%) belong to exactly one genre
-- Average Drama movie duration: 106.8 minutes
-
-**Ratings & audience**
-- Overall average rating: 5.81 across all movies; average votes per movie: ~6,765
-- Only 249 movies (3.1%) achieved an average rating above 8 — the benchmark for a "hit"
-- *Avengers: Infinity War* leads with 725,138 total votes (rating 8.5), followed by *Avengers: Endgame* (602,792 votes)
-- Most common median rating: 7 (2,235 movies)
-
-**Crew & production**
-- Most prolific directors: Andrew Jones and A.L. Vijay (5 movies each)
-- Production houses with the most hit movies (rating > 8): National Theatre Live and Dream Warrior Pictures (3 each)
-
-## SQL Concepts Demonstrated
-
-`INNER/LEFT JOIN` · `GROUP BY` & aggregate functions · Subqueries · Common Table Expressions (CTEs) · Window functions (`RANK`, `DENSE_RANK`, `ROW_NUMBER`) · `CASE WHEN` classification · Date functions · String functions · `HAVING` filters
-
-## Repository Structure
-
-```
-├── IMDB_dataset_import.sql              # Database schema + full data import (6 tables)
-├── IMDb_Analysis_Solution.sql           # Analysis queries with insights
-├── IMDb_movies_Data_and_ERD_final.xlsx  # Data dictionary + ER diagram
-└── README.md
-```
-
-## How to Run
-
-```sql
--- 1. Import the database (MySQL 8.0+)
-SOURCE IMDB_dataset_import.sql;
-
--- 2. Run the analysis queries
-USE imdb;
-SOURCE IMDb_Analysis_Solution.sql;
-```
+![SQL](https://img.shields.io/badge/SQL-MySQL-4479A1?logo=mysql&logoColor=white)
+![Analysis](https://img.shields.io/badge/Type-Business%20Case%20Study-success)
+![Data](https://img.shields.io/badge/Data-IMDb-F5C518?logo=imdb&logoColor=black)
 
 ---
 
-*Author: Kailas Wadje — MSc Data Science & AI, University of Liverpool*
+## 📌 Business Problem
+
+RSVP Movies, an Indian film production house, has delivered mostly domestic hits and now plans a **global release**. Before committing budget, they want data-backed answers:
+
+- Which **genres** perform best worldwide?
+- Which **actors, actresses, and directors** should they sign?
+- What do **ratings and votes** reveal about audience preferences?
+- Which **production houses and partners** are worth collaborating with?
+
+Every answer in this project comes from SQL — no Python, no BI tools.
+
+---
+
+## 📊 Database Schema
+
+The IMDb relational database includes six core tables:
+
+| Table | Contents |
+|---|---|
+| `movie` | Title, year, duration, country, income, languages, production company |
+| `genre` | Movie–genre mappings |
+| `ratings` | Average rating, total votes, median rating |
+| `names` | People (actors, directors) with details |
+| `director_mapping` | Movie–director relationships |
+| `role_mapping` | Movie–actor/actress relationships |
+
+---
+
+## 🔍 Analysis Segments
+
+**Segment 1 — Movie landscape:** yearly & monthly release trends, country-wise production, genre distribution
+
+**Segment 2 — Ratings deep-dive:** top-rated movies, production houses with the best hit rates, genre-wise average ratings
+
+**Segment 3 — People analytics:** top actors/actresses by median rating, most consistent directors, actor-director duos
+
+**Segment 4 — Strategy queries:** identifying the ideal genre, cast, and partners for RSVP's global release
+
+---
+
+## 🛠️ SQL Concepts Demonstrated
+
+- Complex **multi-table JOINs** across 6 tables
+- **Window functions** — `RANK()`, `DENSE_RANK()`, `ROW_NUMBER()`, running totals
+- **CTEs** (WITH clauses) for readable multi-step logic
+- **Aggregations** with `GROUP BY` + `HAVING` filters
+- Subqueries, `CASE WHEN` classification logic, and date functions
+
+---
+
+## 💡 Sample Insights
+
+- **Drama** emerges as the most produced and consistently well-rated genre
+- A shortlist of directors and actor pairs with consistently high median ratings gives RSVP a concrete casting strategy
+- Vote counts matter: high ratings with low votes can be misleading — the analysis weights both
+
+---
+
+## 🚀 How to Run
+
+1. Import the IMDb dataset into MySQL
+2. Open the `.sql` script in MySQL Workbench
+3. Run segment by segment — each question is numbered and commented
+
+---
+
+## 🙏 Acknowledgements
+
+Case study completed as part of the **upGrad & IIIT Bangalore Advanced Certificate Programme**.
+
+## 👤 Author
+
+**Kailas Wadje** — MSc Data Science & AI, University of Liverpool
+[GitHub](https://github.com/Kailaswadje) · [LinkedIn](https://www.linkedin.com/in/kwadaje/)
+
+⭐ Star the repo if you found it useful!
